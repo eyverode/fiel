@@ -1,0 +1,6 @@
+target/
+*.danado-*
+.claude/
+marca/video/salida/
+*.zip
+__pycache__/

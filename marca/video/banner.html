@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>Fiel</title>
+<style>@font-face{font-family:Wix;src:url(WixMadeforDisplay.woff2);font-weight:400 800}html,body{margin:0;background:transparent}canvas{display:block;width:1280px;height:400px}</style>
+<canvas width="1280" height="400"></canvas>
+<script>
+// README banner, 8 s loop. Frame 0 is the balanced drawer, all green. A note comes out: the needle of the name leans and the green drains. It goes back: the green returns.
+const DUR=window.DUR=8,W=1280,H=400,PAPER='#f4f5f7',INK='#0d1117',GREEN='#0b7a48',c=document.querySelector('canvas'),g=c.getContext('2d'),RAD=Math.PI/180;
+const cl=x=>Math.max(0,Math.min(1,x)),u=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,mix=(a,b,k)=>a+(b-a)*k;
+window.listo=(async()=>{await Promise.all([document.fonts.load('800 100px Wix'),document.fonts.load('600 40px Wix')]);if(!document.fonts.check('800 100px Wix'))throw Error('font')})();
+const T=(s,x,y,size,w=800,ls=-.045)=>{g.font=`${w} ${size}px Wix`;g.letterSpacing=ls*size+'px';g.fillText(s,x,y);g.letterSpacing='0px'};
+const F=new Path2D('M28.5 100H11.6V43.5Q11.6 28 27.1 28H39.8V40.9H33.5Q30.7 40.9 29.6 42.05Q28.5 43.2 28.5 46.09ZM39.8 62.4H3.7V49H39.8Z'),EL=new Path2D('M122.7 83.2 130.9 93.3Q127.1 97.2 120.85 99.4Q114.6 101.6 107.4 101.6Q98.1 101.6 91.2 98.2Q84.3 94.8 80.45 88.7Q76.6 82.6 76.6 74.6Q76.6 66.5 80.3 60.35Q84 54.2 90.35 50.8Q96.7 47.4 104.5 47.4Q112.2 47.4 118.2 50.75Q124.2 54.1 127.6 60.05Q131 66 131 73.9V74.5H114.6V72.7Q114.6 68.8 113.4 66Q112.2 63.2 109.95 61.65Q107.7 60.1 104.4 60.1Q101.2 60.1 98.75 61.75Q96.3 63.4 94.9 66.5Q93.5 69.6 93.5 74.2Q93.5 79.1 95.4 82.35Q97.3 85.6 100.7 87.2Q104.1 88.8 108.5 88.8Q116.6 88.8 122.7 83.2ZM131 79.4H86.7V69.6H129.3L131 74ZM158.2 100H141.3V28H158.2Z');
+const OUT=1.35,BACK=4.75,LEAN=-(6+Math.sqrt(5000/116000)*80),S=2.55,OX=54,OY=-20;                                 // the lean is the app's own formula, src/aguja.rs
+const swing=(x,f,b)=>x<=0?0:1-Math.exp(-b*x)*Math.cos(6.283*f*x),angle=t=>t<BACK?LEAN*swing(t-OUT,1.5,4.6):LEAN*(1-swing(t-BACK,1.15,2.6));
+const SX=[596,768,940,1112],SW=172,LIP=300,FACE=['100.000','10.000','5.000','1.000'],SUM='116.000';
+function note(v,x,y,rot){g.save();g.translate(x,y);g.rotate(rot);g.shadowColor='rgba(13,17,23,.26)';g.shadowBlur=16;g.shadowOffsetY=6;g.fillStyle='#fff';g.beginPath();g.roundRect(-72,-46,144,96,8);g.fill();g.shadowColor='transparent';g.fillStyle=INK;T(v,-60,-17,24,800,-.03);g.strokeStyle='#0d11171f';g.lineWidth=2;g.beginPath();g.roundRect(-60,-6,106,70,6);g.stroke();g.restore()}
+function scene(t,ink,spot,ok){g.fillStyle=ink;const a=angle(t),n=cl(-a/22);
+  g.save();g.translate(OX,OY);g.scale(S,S);g.save();g.translate(-7*n,0);g.fill(F);g.restore();g.fill(EL);g.fillStyle=spot;g.fillRect(53.55,27,9,13);g.fillStyle=ink;g.save();g.translate(58.05,100);g.rotate(a*RAD);g.beginPath();g.moveTo(-4.5,-53);g.lineTo(4.5,-53);g.lineTo(7.4,0);g.lineTo(-7.4,0);g.fill();g.restore();g.restore();
+  T('When it adds up, it shows.',63,326,40,700,-.035);
+  g.globalAlpha=ok?.85:1;T(ok?'In the drawer':'Short by',602,96,30,700,-.03);g.globalAlpha=1;T(ok?'$ '+SUM:'$ 5.000',598,170,78,800,-.05)}
+window.render=t=>{t%=DUR;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.save();g.beginPath();g.roundRect(0,0,W,H,28);g.clip();g.fillStyle=PAPER;g.fillRect(0,0,W,H);
+  scene(t,INK,'#c4cbd4',0);const k=t<BACK?1-io(u(t,OUT+.05,OUT+.85)):io(u(t,BACK+.32,BACK+1.25));
+  if(k>0){g.save();g.beginPath();g.arc(OX+58.05*S,OY+33.5*S,1180*k,0,7);g.clip();g.fillStyle=GREEN;g.fillRect(0,0,W,H);scene(t,'#fff','#fff',1);g.restore()}
+  const up=io(u(t,OUT-.3,OUT+.35)),dn=u(t,BACK-.24,BACK)**1.7,y=t<BACK-.24?mix(LIP-18,-90,up):mix(-90,LIP-18,dn),r=t<BACK-.24?mix(.02,-.22,up):mix(.16,.02,dn),hit=Math.exp(-Math.max(0,t-BACK)*9)*Math.sin(Math.max(0,t-BACK)*30)*3*(t>BACK);
+  note('100.000',SX[0]+86,LIP-22+hit*.4,-.015);note('10.000',SX[1]+86,LIP-16+hit*.7,.018);note('5.000',SX[2]+86,y+hit,r);note('1.000',SX[3]+80,LIP-20+hit*.7,-.02);
+  g.fillStyle=INK;g.fillRect(SX[0]-16,LIP,W,H);FACE.forEach((f,i)=>{if(i){g.fillStyle='#f1f3f62e';g.fillRect(SX[i],LIP,2,H)}const on=i!==2||t<OUT-.1||t>=BACK;g.fillStyle='#f1f3f6';T('$ '+f,SX[i]+14,LIP+42,24,800,-.03);g.fillStyle=on?'#f1f3f6':'#8b95a3';T('× '+(on?1:0),SX[i]+14,LIP+76,22,600,0)});
+  g.restore()};
+</script>

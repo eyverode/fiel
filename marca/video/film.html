@@ -1,0 +1,105 @@
+<!doctype html><meta charset="utf-8"><title>Fiel</title>
+<style>@font-face{font-family:Wix;src:url(WixMadeforDisplay.woff2);font-weight:400 800}html,body{margin:0;background:#f4f5f7}canvas{display:block;width:1920px;height:1080px}</style>
+<canvas width="1920" height="1080"></canvas>
+<script>
+// Fiel, 24 s, and it closes on the frame it opened with. Everything is drawn from t: render(t).
+// Who: a drawer at closing time. The cost: five thousand short, twice. The turn: a note stuck to another. Payoff: the needle stands, and only then there is colour.
+const DUR=window.DUR=24,W=1920,H=1080,PAPER='#f4f5f7',INK='#0d1117',GREEN='#0b7a48',c=document.querySelector('canvas'),g=c.getContext('2d');
+const cl=x=>Math.max(0,Math.min(1,x)),u=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,ease=x=>x*x*(3-2*x),mix=(a,b,k)=>a+(b-a)*k,back=x=>x<=0?0:x>=1?1:1+2.4*(x-1)**3+1.4*(x-1)**2,RAD=Math.PI/180;
+const cap={},load=n=>new Promise((r,x)=>{const i=cap[n]=new Image;i.onload=r;i.onerror=x;i.src=`cap/${n}.png`});
+window.listo=(async()=>{await Promise.all([load('sale'),load('invoices'),document.fonts.load('800 100px Wix'),document.fonts.load('600 40px Wix')]);if(!document.fonts.check('800 100px Wix'))throw Error('font')})();
+const T=(s,x,y,size,w=800,a=1,ls=-.045,al='left')=>{if(a<=0)return;g.globalAlpha=a;g.font=`${w} ${size}px Wix`;g.letterSpacing=ls*size+'px';g.textAlign=al;g.fillText(s,x,y);g.textAlign='left';g.letterSpacing='0px';g.globalAlpha=1};
+const rise=(s,x,y,size,t,a,b,w=800,ls=-.045)=>{const i=out(u(t,a,a+.5)),o=io(u(t,b-.3,b));if(i<=0||o>=1)return;g.save();g.beginPath();g.rect(x-size*.1,y-size*.86,W*1.2,size*1.12);g.clip();T(s,x,y+size*1.1*(1-i)-size*1.1*o,size,w,1,ls);g.restore()};
+const fill=k=>{g.fillStyle=k;g.fillRect(0,0,W,H)};
+
+// ---- the drawer
+const FACE=[100000,50000,20000,10000,5000,2000,1000],SHOULD=116000,dots=v=>String(v).replace(/\B(?=(\d{3})+$)/g,'.'),SW=W/7,LIP=918;
+const lean=d=>d?Math.sign(d)*Math.min(58,6+Math.sqrt(Math.abs(d)/SHOULD)*80):0;                          // the app's own formula, src/aguja.rs
+const NOTES=[[1,1.2],[1,1.72],[3,2.18],[6,2.6]],AGAIN=[5.45,5.68,5.86,6.02],LIFT=4.72,PEEL=7.75,FOUND=8.95,GONE=22.75;
+const short=t=>{if(t>=FOUND&&t<GONE)return 0;if(t>=GONE)return SHOULD;let s=SHOULD;const L=t<LIFT+.12?NOTES.map(n=>n[1]):AGAIN;L.forEach((a,i)=>{if(t>=a)s-=FACE[NOTES[i][0]]});return s};
+const STEPS=[...NOTES.map(n=>n[1]),LIFT+.12,...AGAIN,FOUND,GONE],swing=(x,f=1.35,b=3.6)=>x<=0?0:1-Math.exp(-b*x)*Math.cos(6.283*f*x);
+const angle=t=>{let a=lean(-SHOULD);let v=a;for(const s of STEPS)if(t>=s){const to=-lean(short(s+.001))||0;v=mix(v,to===0?0:to,s===GONE?back(u(t,s,s+.75)):swing(t-s,s===FOUND?1.15:1.7,s===FOUND?2.5:5.2))}return Math.max(-61,v)+(short(t)?.45*Math.sin(6.2832*38*t/DUR)*cl((t%GONE)*3):0)};
+const shown=t=>{let v=SHOULD,from=SHOULD,at=0;for(const s of STEPS)if(t>=s){from=short(s-.001);v=short(s+.001);at=s}const k=out(u(t,at,at+.3));return Math.round(mix(from,v,k)/1000)*1000};
+function note(v,x,y,rot=0,k=1,sh=1){g.save();g.translate(x,y);g.rotate(rot);g.scale(k,k);g.shadowColor=`rgba(13,17,23,${.24*sh})`;g.shadowBlur=26*sh;g.shadowOffsetY=10*sh;g.fillStyle='#fff';g.beginPath();g.roundRect(-126,-75,252,150,12);g.fill();g.shadowColor='transparent';g.strokeStyle='#0d111733';g.lineWidth=2;g.stroke();
+  g.fillStyle=INK;T(dots(v),-108,-34,36,800,1,-.03);g.globalAlpha=.2;g.fillRect(96,-60,9,7);g.beginPath();g.moveTo(98,-48);g.lineTo(103,-48);g.lineTo(108,-14);g.lineTo(93,-14);g.fill();g.globalAlpha=1;g.strokeStyle='#0d11171f';g.lineWidth=2;g.beginPath();g.roundRect(-108,-14,190,74,8);g.stroke();g.restore()}
+const slot=i=>SW*(i+.5);
+function drawer(t,al=1){
+  g.save();const lift=i=>io(u(t,LIFT+i*.05,LIFT+.38+i*.05)),away=()=>0;
+  if(t>=GONE)g.translate(0,240*(1-out(u(t,GONE,GONE+.55))));else NOTES.forEach(([s,a],i)=>{const v=FACE[s],b=AGAIN[i],up=t>=LIFT&&t<b,f1=u(t,a-.2,a),f2=u(t,b-.17,b);if(t<a-.2)return;const pile=s===1?i*13:0,X=slot(s),Y=LIP-32-pile;let y=mix(-240,Y,f1**1.7),r=mix(-.16+.1*i,(i%2?.02:-.015),f1);
+    if(t>=LIFT){const k=lift(i);y=mix(Y,-220,k);r=mix(r,.2-.12*i,k);if(t>=b-.17){y=mix(-220,Y,f2**1.7);r=mix(.14,i%2?-.018:.02,f2)}}
+    y=mix(y,-240,away(i));
+    if(s===3){const p=io(u(t,PEEL,PEEL+.55)),hide=t>6.05?1:0,q=u(t,PEEL+.3,FOUND),e=q<1?ease(q):1,fx=mix(X+7,slot(4),e),fy=mix(mix(Y+1,Y-150,ease(u(t,PEEL,PEEL+.5))),LIP-32,q>.55?((q-.55)/.45)**1.8:0);
+      if(hide&&t<GONE+.3)note(5000,fx,mix(fy,-240,away(4)),mix(.045,.0,q)+Math.sin(q*3.14)*.35,1,cl(q*3));y-=p*66*(1-ease(u(t,FOUND-.5,FOUND-.1)))}
+    note(v,X,y,r)});
+  g.fillStyle=INK;g.fillRect(-W,LIP,W*3,H);for(let i=0;i<7;i++){g.fillStyle='#f1f3f62e';if(i)g.fillRect(SW*i-1,LIP,2,H);g.fillStyle='#f1f3f6';
+    const n=(i===4&&t>=FOUND&&t<GONE?1:0)+NOTES.filter((m,k)=>m[0]===i&&(t<LIFT+.2?t>=m[1]:t>=AGAIN[k]&&t<GONE)).length;T('$ '+dots(FACE[i]),SW*i+24,LIP+66,34,800,1,-.03);g.fillStyle=n?'#f1f3f6':'#8b95a3';T('× '+n,SW*i+24,LIP+118,32,600,1,0)}
+  g.restore()}
+const PX=566,PY=716,GS=2.1;
+function hand(x,y,a,s,color){g.save();g.translate(x,y);g.rotate(a*RAD);g.scale(s,s);g.fillStyle=color;g.beginPath();g.moveTo(-4.5,-238);g.lineTo(4.5,-238);g.lineTo(11,0);g.lineTo(-11,0);g.fill();g.restore()}
+function gauge(t,ink,{ticks=1,spot='#c4cbd4',a=angle(t),x=PX,y=PY,s=GS}={}){
+  g.save();g.translate(x,y);g.strokeStyle=ink;for(let i=-12;i<=12;i++){if(!i)continue;const k=out(cl(ticks*1.9-Math.abs(i)/13));if(k<=0)continue;const q=i*5.2*RAD,r0=(i%4?258:246)*s,r1=272*s;g.globalAlpha=.62*k;g.lineWidth=3*s;g.beginPath();g.moveTo(r1*Math.sin(q),-r1*Math.cos(q));g.lineTo(mix(r1,r0,k)*Math.sin(q),-mix(r1,r0,k)*Math.cos(q));g.stroke()}
+  g.globalAlpha=1;g.fillStyle=spot;const h=34*s*out(cl(ticks*2));g.fillRect(-6*s,-280*s,12*s,h);g.restore();if(!HIDE)hand(x,y,a,s,ink)}
+
+function count(t){ // 0 to 11.5, and 22 to 24
+  // the camera leans in on the ten, and lets go when the five falls
+  const z0=io(u(t,6.55,7.45))*(1-io(u(t,8.2,8.95))),z=Math.exp(Math.log(2.5)*z0)*(1+.018*u(t,3.1,4.7)*(1-u(t,4.7,5.2))),fx=mix(1250,slot(3)+70,z0),fy=mix(420,LIP-70,z0);
+  const flood=t<GONE-1?io(u(t,9.55,10.5)):0,bg=PAPER;fill(bg);g.save();g.translate(W/2,H/2);g.scale(z,z);g.translate(-mix(W/2,fx,z>1.02?cl(z0*1.02):0),-mix(H/2,fy,z0));
+  const end=t>20;gauge(t,INK,{ticks:end?u(t,22.8,23.55):1,spot:t>=9.5&&!end?GREEN:'#c4cbd4'});
+  const X=1130;g.fillStyle=INK;const lab=(s,a,b)=>rise(s,X+6,372,66,t,a,b,700,-.03);
+  if(end){if(t>=GONE)rise('Should be there',X+6,372,66,t,23.05,99,700,-.03)}else{if(t<1.27)T('Should be there',X+6,372-73*io(u(t,.95,1.25)),66,700,1-u(t,1.05,1.25),-.03);lab('Short by',1.2,4.85);lab('Count again.',4.8,6.3);lab('Still short by',6.2,9.05)}
+  const v=shown(t);if(v&&(!end||t>=GONE)){const k=end?out(u(t,22.95,23.5)):1;g.save();g.beginPath();g.rect(X-30,390,1200,210);g.clip();const beat=1-.05*Math.sin(3.14*STEPS.reduce((m,s)=>Math.max(m,t>=s&&t<s+.22?(t-s)/.22:0),0));g.translate(X,565);g.scale(beat,beat);T('$ '+dots(v),0,(1-k)*220,164,800,1,-.05);g.restore()}
+  if(!flood)drawer(t);g.restore();
+  if(flood>0){const x=PX,y=PY-263*GS;g.save();g.beginPath();g.arc(x,y,2300*flood,0,7);g.clip();fill(GREEN);gauge(t,'#fff',{spot:'#fff'});g.fillStyle='#fff';rise('When it',1112,330,180,t,9.75,30);rise('adds up,',1112,504,180,t,9.87,30);rise('it shows.',1112,678,180,t,10.0,30);
+    g.restore();g.save();g.translate(0,io(u(t,9.6,10.3))*240);drawer(t);g.restore()}}
+
+// ---- the needle wipes from one scene to the next, like a clock hand
+const HUB=[960,1330];
+function wipe(t,a,from,to,ink,ink2,start){const k=io(u(t,a,a+.8)),ang=mix(-62,62,k),k0=start?io(u(t,a-.42,a+.06)):1;from();if(t>=a){g.save();g.beginPath();g.moveTo(...HUB);for(let q=-100;q<=ang;q+=2)g.lineTo(HUB[0]+2600*Math.sin(q*RAD),HUB[1]-2600*Math.cos(q*RAD));g.lineTo(HUB[0]+2600*Math.sin(ang*RAD),HUB[1]-2600*Math.cos(ang*RAD));g.closePath();g.clip();to();g.restore()}
+  const cm=(a,b,q)=>`color-mix(in srgb,${b} ${q*100}%,${a})`;if(k<1)hand(mix(start?.[0]??0,HUB[0],k0),mix(start?.[1]??0,HUB[1],k0),t<a?mix(0,-62,k0):ang,mix(GS,7,k0),start?cm(ink,ink2,cl(k0*1.6-.5)):ink2)}
+
+const CAP={w:1880,h:1000};let SPOTS;
+function panel(n,s,x,y,clip){g.save();g.translate(x,y);g.scale(s,s);g.save();g.shadowColor='#0d111738';g.shadowBlur=60;g.shadowOffsetY=26;g.fillStyle='#fff';g.beginPath();g.roundRect(0,0,CAP.w,CAP.h,18);g.fill();g.restore();g.beginPath();g.roundRect(0,0,CAP.w,CAP.h,18);g.clip();g.imageSmoothingQuality='high';g.drawImage(cap[n],0,0,CAP.w,CAP.h);clip?.();g.restore()}
+const SOLD=13.35;
+function sale(t){ // 11.6 to 14.7
+  fill('#dde1e7');g.fillStyle=INK;const k=io(u(t,12.15,12.95)),[fx,fy]=SPOTS.record,s=Math.exp(mix(Math.log(.98),Math.log(1.95),k))*(1+.02*u(t,12.9,14.9)),x=mix(40,1400-fx*s,k),y=mix(330,600-fy*s,k);
+  panel('sale',s,x,y,()=>{const p=Math.sin(3.14*u(t,SOLD-.05,SOLD+.18));if(p>0){const[a,b,w,h]=SPOTS.button;g.globalAlpha=p*.45;g.fillStyle='#fff';g.beginPath();g.roundRect(a,b,w,h,h/2);g.fill();g.globalAlpha=1}});
+  if(k>0){g.globalAlpha=1;const G=g.createLinearGradient(0,0,980,0);G.addColorStop(0,`rgba(221,225,231,${k})`);G.addColorStop(.82,`rgba(221,225,231,${k})`);G.addColorStop(1,'rgba(221,225,231,0)');g.fillStyle=G;g.fillRect(0,0,980,H)}
+  g.fillStyle=INK;rise('One sale,',96,200,170,t,11.75,12.6);rise('The stock',84,470,142,t,12.75,20);rise('goes down.',84,608,142,t,12.85,20);const q=SOLD+.12;if(t>q)rise('The drawer knows.',88,736,78,t,q,20,700);
+  const[bx,by]=[x+(SPOTS.button[0]+SPOTS.button[2]*.6)*s,y+(SPOTS.button[1]+SPOTS.button[3]*.65)*s];cursor(mix(2020,bx,io(u(t,12.5,SOLD-.05))),mix(1150,by,io(u(t,12.5,SOLD-.05))),SOLD,t)}
+function cursor(x,y,h,t){const p=1-.17*Math.sin(3.14*u(t,h-.06,h+.15)),q=u(t,h,h+.42);g.save();if(q>0&&q<1){g.globalAlpha=1-q;g.strokeStyle=INK;g.lineWidth=5;g.beginPath();g.arc(x,y,14+66*out(q),0,7);g.stroke();g.globalAlpha=1}
+  g.translate(x,y);g.scale(2.3*p,2.3*p);g.beginPath();[[0,0],[0,23],[5.6,18],[9.6,27],[13.6,25.2],[9.7,16.5],[17,16.2]].forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.closePath();g.fillStyle='#fff';g.strokeStyle=INK;g.lineWidth=2.4;g.lineJoin='round';g.stroke();g.fill();g.restore()}
+function owed(t){ // 14.7 to 17.3
+  fill('#dde1e7');const k=ease(u(t,14.7,17.6)),s=1+.012*k,x=20-11*k,y=mix(300,104,k);
+  panel('invoices',s,x,y,()=>{SPOTS.bars.forEach(([a,b,w,h,full],i)=>{const q=out(u(t,15.1+i*.12,15.85+i*.12));g.fillStyle='#d3d9e0';g.fillRect(a,b,full,h);g.fillStyle=INK;g.fillRect(a,b,w*q,h)})});
+  g.fillStyle='#dde1e7';g.fillRect(0,0,W,238);g.fillStyle=INK;rise('And who still owes you.',84,176,148,t,14.95,30)}
+function offline(t){ // 17.3 to 19.6
+  fill(INK);const z=1+.03*ease(u(t,18.1,19.7));g.save();g.translate(W/2,H/2);g.scale(z,z);g.translate(-W/2,-H/2);g.save();g.translate(1500,810);const A=[560,385,210];A.forEach((r,i)=>{const on=1-u(t,18.05+i*.13,18.13+i*.13),k=out(u(t,17.45+(2-i)*.09,17.95+(2-i)*.09));g.strokeStyle='#f1f3f6';g.globalAlpha=k*mix(.17,1,on);g.lineWidth=56;g.beginPath();g.arc(0,0,r*k,-Math.PI/2-.74,-Math.PI/2+.74);g.stroke()});g.globalAlpha=1;g.restore();
+  g.fillStyle='#f1f3f6';rise('Works with',84,440,176,t,17.55,30);rise('the Wi-Fi off.',84,622,176,t,17.67,30);const w=wifi(t);hand(w[0],w[1],w[2],w[3],'#f1f3f6');g.restore()}
+const wifi=t=>{const k=back(u(t,17.4,17.9));return[1500,810,mix(-50,0,out(u(t,17.75,18.5))),.74*k]};
+
+// ---- the name: the needle is its i
+const F=new Path2D('M28.5 100H11.6V43.5Q11.6 28 27.1 28H39.8V40.9H33.5Q30.7 40.9 29.6 42.05Q28.5 43.2 28.5 46.09ZM39.8 62.4H3.7V49H39.8Z'),EL=new Path2D('M122.7 83.2 130.9 93.3Q127.1 97.2 120.85 99.4Q114.6 101.6 107.4 101.6Q98.1 101.6 91.2 98.2Q84.3 94.8 80.45 88.7Q76.6 82.6 76.6 74.6Q76.6 66.5 80.3 60.35Q84 54.2 90.35 50.8Q96.7 47.4 104.5 47.4Q112.2 47.4 118.2 50.75Q124.2 54.1 127.6 60.05Q131 66 131 73.9V74.5H114.6V72.7Q114.6 68.8 113.4 66Q112.2 63.2 109.95 61.65Q107.7 60.1 104.4 60.1Q101.2 60.1 98.75 61.75Q96.3 63.4 94.9 66.5Q93.5 69.6 93.5 74.2Q93.5 79.1 95.4 82.35Q97.3 85.6 100.7 87.2Q104.1 88.8 108.5 88.8Q116.6 88.8 122.7 83.2ZM131 79.4H86.7V69.6H129.3L131 74ZM158.2 100H141.3V28H158.2Z');
+const NS=8,NX=PX-58.05*NS,NY=PY-100*NS+20;      // the pivot of the i is, almost, the pivot of the gauge
+function sign(t){ // 19.6 to 22.4
+  fill(PAPER);const o=io(u(t,22.4,22.85)),k=out(u(t,20.15,20.75))*(1-o),kl=out(u(t,20.25,20.9))*(1-o),i=io(u(t,19.75,20.35)),b=io(u(t,22.45,23.05));g.fillStyle=INK;
+  const x0=PX,y0=PY+20;[[F,-1,k,[-W,x0-8*NS]],[EL,1,kl,[x0+8*NS,W*2]]].forEach(([p,d,q,[a,z]])=>{if(q<=0)return;g.save();g.beginPath();g.rect(a,0,z-a,H);g.clip();g.translate(NX-d*(1-q)*(d<0?62:124)*NS,NY);g.scale(NS,NS);g.fill(p);g.restore()});
+  const dot=back(u(t,20.5,20.8))*(1-u(t,22.4,22.6));if(dot>0){g.fillStyle=GREEN;g.fillRect(NX+53.55*NS+4.5*NS*(1-dot),NY+27*NS+6.5*NS*(1-dot),9*NS*dot,13*NS*dot)}
+  const sway=Math.sin((t-20.3)*8)*7*Math.exp(-(t-20.3)*2.4)*(t>20.3?1:0),L=mix(mix(238*7,53*NS,i),238*GS,b),top=mix(mix(31,4.5*NS,i),4.5*GS,b),bot=mix(mix(77,7.4*NS,i),11*GS,b);
+  g.save();g.translate(mix(HUB[0],PX,i),mix(mix(HUB[1]+500,PY+20,i),PY,b));g.rotate((sway+0)*RAD);g.fillStyle=INK;g.beginPath();g.moveTo(-top,-L);g.lineTo(top,-L);g.lineTo(bot,0);g.lineTo(-bot,0);g.fill();g.restore();
+  g.fillStyle=INK;rise('Free for Windows',NX+3.7*NS,890,64,t,20.75,22.65,700,-.03);rise('eyver.top/fiel',NX+3.7*NS,976,64,t,20.87,22.65,700,-.03)}
+const F1=()=>count(NOW),F2=()=>sale(NOW),F3=()=>owed(NOW),F4=()=>offline(NOW),F5=()=>sign(NOW);let NOW=0,HIDE=0;
+window.render=async t=>{NOW=t=Math.min(t,DUR);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
+  if(t<11.2)F1();else if(t<12.45)wipe(t,11.62,()=>{HIDE=1;F1();HIDE=0},F2,'#fff',INK,[PX,PY]);
+  else if(t<14.65)F2();else if(t<15.5)wipe(t,14.65,F2,F3,INK,INK);else if(t<17.2)F3();else if(t<18.05)wipe(t,17.2,F3,F4,INK,'#f1f3f6');
+  else if(t<19.5)F4();else if(t<20.02){const k=io(u(t,19.5,20.0));F4();g.save();g.beginPath();g.moveTo(1500-14-2600*k,1100);g.lineTo(1500-8-2600*k,-20);g.lineTo(1500+8+2600*k,-20);g.lineTo(1500+14+2600*k,1100);g.clip();F5();g.restore()}
+  else if(t<GONE)F5();else F1()};
+</script>
+<script src="spots.js"></script>
+<script>
+// What is heard, on the frame it happens (render.mjs --eventos).
+const suena=(t,gesto,mas={})=>(window.EVENTS||=[]).push({name:gesto+'-'+t.toFixed(2),t,gesto,exacto:gesto!=='mueve',...mas});
+NOTES.forEach(([s,a])=>suena(a,'golpe',{material:'papel',objeto:'billete',x:slot(s)/W,tam:.5}));suena(LIFT+.15,'mueve',{material:'papel',dura:.4,x:.4,tam:.5});
+AGAIN.forEach((a,i)=>suena(a,'golpe',{material:'papel',objeto:'billete',x:slot(NOTES[i][0])/W,tam:.4}));suena(PEEL+.25,'mueve',{material:'papel',dura:.6,x:.5,tam:.3});suena(FOUND,'golpe',{material:'papel',objeto:'billete',x:slot(4)/W,tam:.6});
+suena(9.55,'exito',{protagonista:true,material:'moneda',x:.3,tam:.8});[11.95,14.98,17.55].forEach(t=>suena(t,'mueve',{dura:.6,tam:.7,x:.5}));suena(SOLD,'clic',{objeto:'raton',x:.75,tam:.3});
+[18.05,18.18,18.31].forEach((t,i)=>suena(t,'clic',{objeto:'red',x:.78,tam:.6-.15*i}));suena(19.65,'mueve',{dura:.4,tam:.5,x:.6});suena(20.55,'firma',{x:.3,tam:.7});suena(22.85,'sale',{x:.4,tam:.4});
+</script>
