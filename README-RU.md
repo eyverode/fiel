@@ -76,7 +76,7 @@
 
 https://github.com/user-attachments/assets/5fa87c13-3e62-4341-bfe9-12de0367bdb5
 
-<sub>24 секунды, с музыкой и без голоса. Видео начинается без звука: включите его.</sub>
+<sub>24 секунды, на английском. Видео начинается без звука: включите его. С субтитрами на девяти языках — на [сайте](https://eyver.top/fiel/).</sub>
 
 ## Скриншоты
 
@@ -143,7 +143,7 @@ cargo build --release
 
 - Шрифт: [Wix Madefor](https://github.com/wix-incubator/wixmadefor), лицензия SIL Open Font License.
 - Окно: [egui](https://github.com/emilk/egui).
-- Музыка фильма: “Cipher”, [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), сокращена и сведена со звуковыми эффектами.
+- Музыка фильма: “Cipher”, [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), сокращена и сведена с голосом и эффектами. Закадровый голос создан в ElevenLabs.
 
 ## Star History
 

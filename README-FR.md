@@ -76,7 +76,7 @@ En espagnol, le fiel est l’aiguille de la balance : quand les deux côtés pè
 
 https://github.com/user-attachments/assets/5fa87c13-3e62-4341-bfe9-12de0367bdb5
 
-<sub>24 secondes, en musique et sans voix. La vidéo démarre sans le son : activez-le.</sub>
+<sub>24 secondes, en anglais. La vidéo démarre sans le son : activez-le. Avec des sous-titres en neuf langues sur [le site](https://eyver.top/fiel/).</sub>
 
 ## Captures d’écran
 
@@ -143,7 +143,7 @@ Bugs, idées, corrections et traductions sont les bienvenus : commencez par [CON
 
 - Police : [Wix Madefor](https://github.com/wix-incubator/wixmadefor), sous licence SIL Open Font License.
 - Fenêtre : [egui](https://github.com/emilk/egui).
-- Musique du film : « Cipher » de [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), raccourcie et mixée avec des effets sonores.
+- Musique du film : « Cipher » de [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), raccourcie et mixée avec voix et effets. Narration réalisée avec ElevenLabs.
 
 ## Star History
 

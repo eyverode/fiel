@@ -14,6 +14,7 @@ const T = {
     short: 'Short by', over: 'Over by', ok: 'No difference', done: 'It adds up.', sums: 'There should be $$. You counted $$.', hintshort: 'Put what’s missing in the drawer.', hintover: 'Take out what’s left over.', hintok: 'Green only appears when it adds up.', again: 'Count another day', add: 'Add a $$ note', less: 'Take out a $$ note', drawer: 'Cash drawer',
     dH: 'What should be in the drawer.', dP: 'Fiel works it out from what you write down during the day. Cash counts. Cards and transfers are recorded, but they never went into the drawer.', dL: 'There should be',
     rows: [['08:00', 'Opening float', 20000, 1], ['08:40', 'Sales in cash', 18500, 1], ['09:30', 'Sales by card', 34200, 0], ['11:05', 'Transfer from a customer', 12000, 0], ['11:30', 'Electricity bill', -9500, 1], ['12:20', 'Sales in cash', 7600, 1], ['13:45', 'Stock purchase', -25000, 1]], no: 'recorded, not in the drawer',
+    mH: 'One evening, one drawer.', mA: 'Film: a drawer that is five thousand short is counted again until it adds up',
     pH: 'Write a sale down once.', pP: 'Take a product out of stock, tick a box, and the sale is in the register too. The same goes for a purchase, or for an invoice a customer pays.',
     parts: [['Register', 'Money in and out by cash, card, transfer or other, each with its category.'], ['Stock', 'Units, cost, price, and a warning when something runs low. It reads barcodes with a USB scanner.'], ['Count', 'Note by note and coin by coin. The needle leans with the difference, and the day closes with it written down.'], ['Invoices', 'Who owes you, how much, and since when. With partial payments, and the photo or PDF attached.'], ['Analysis', 'Each category against its monthly budget, and the cash of the next seven days.']], shot: 'Fiel window: ',
     fH: 'This month, and all the others.', fP: 'There’s no paid plan, no trial that ends, no card to enter and no account to open. The license is MIT: the version you download today stays yours, whatever happens later.', fN: 'Your records stay in a file on your computer. Fiel never connects to the internet, so a day without signal is a normal day.',
@@ -30,6 +31,7 @@ const T = {
     short: 'Faltan', over: 'Sobran', ok: 'Sin diferencia', done: 'Cuadró.', sums: 'Debería haber $$. Has contado $$.', hintshort: 'Pon en el cajón lo que falta.', hintover: 'Saca del cajón lo que sobra.', hintok: 'El verde solo sale cuando cuadra.', again: 'Contar otro día', add: 'Poner un billete de $$', less: 'Sacar un billete de $$', drawer: 'Cajón de la caja',
     dH: 'Cuánto debería haber.', dP: 'Fiel lo calcula con lo que anotas durante el día. El efectivo cuenta. Las tarjetas y las transferencias se anotan, pero nunca entraron al cajón.', dL: 'Debería haber',
     rows: [['08:00', 'Base del día', 200000, 1], ['08:40', 'Ventas en efectivo', 185000, 1], ['09:30', 'Ventas con tarjeta', 342000, 0], ['11:05', 'Transferencia de un cliente', 120000, 0], ['11:30', 'Recibo de la luz', -95000, 1], ['12:20', 'Ventas en efectivo', 76000, 1], ['13:45', 'Compra de mercancía', -250000, 1]], no: 'se anota, no está en el cajón',
+    mH: 'Una noche, una caja.', mA: 'Video en inglés con subtítulos: una caja a la que le faltan cinco mil se vuelve a contar hasta que cuadra',
     pH: 'Una venta se anota una vez.', pP: 'Sacas un producto del inventario, marcas una casilla y la venta queda también en la caja. Lo mismo con una compra o con una factura que te pagan.',
     parts: [['Caja', 'Lo que entra y sale en efectivo, tarjeta, transferencia u otro medio, cada cosa con su categoría.'], ['Inventario', 'Existencias, costo, precio y un aviso cuando queda poco. Lee códigos de barras con un lector USB.'], ['Conteo', 'Billete por billete y moneda por moneda. La aguja se ladea con la diferencia y el día se cierra con ella anotada.'], ['Facturas', 'Quién te debe, cuánto y desde cuándo. Con abonos, y la foto o el PDF adjuntos.'], ['Análisis', 'Cada categoría frente a su presupuesto del mes y la caja de los próximos siete días.']], shot: 'Ventana de Fiel: ',
     fH: 'Este mes y todos los demás.', fP: 'No hay plan de pago, ni prueba que se acabe, ni tarjeta que poner, ni cuenta que abrir. La licencia es MIT: la versión que descargas hoy sigue siendo tuya, pase lo que pase después.', fN: 'Tus registros se quedan en un archivo de tu equipo. Fiel no se conecta a internet, así que un día sin señal es un día normal.',
@@ -40,7 +42,8 @@ const T = {
     story: 'El fiel es la aguja de la balanza. Cuando los dos lados pesan lo mismo, se queda derecho.', by: 'Hecho por', src: 'Código fuente', credits: 'Letra: Wix Madefor, OFL. Vidrio: liquid-glass.js, MIT. Los nombres y valores de esta página son de ejemplo.', lost: 'A esta página le falta algo.', back: 'Volver a Fiel',
   },
 };
-const FACTS = JSON.parse(readFileSync(at('site/facts.json'), 'utf8')), ROUTES = ['day', 'parts', 'free', 'limits', 'download'], SHOTS = ['register', 'stock', 'count', 'invoices', 'analysis'], ANGLES = [-36, -18, 0, 18, 36];
+const TRACKS = { en: 'English', zh: '简体中文', de: 'Deutsch', es: 'Español', fr: 'Français', ja: '日本語', ko: '한국어', pt: 'Português', ru: 'Русский' };
+const FACTS = JSON.parse(readFileSync(at('site/facts.json'), 'utf8')), ROUTES = ['film', 'day', 'parts', 'free', 'limits', 'download'], SHOTS = ['register', 'stock', 'count', 'invoices', 'analysis'], ANGLES = [-36, -18, 0, 18, 36];
 // The letters of the name; in the big one the i has room to lean
 const F = 'M28.5 100H11.6V43.5Q11.6 28 27.1 28H39.8V40.9H33.5Q30.7 40.9 29.6 42.05Q28.5 43.2 28.5 46.09ZM39.8 62.4H3.7V49H39.8Z', EL = 'M122.7 83.2 130.9 93.3Q127.1 97.2 120.85 99.4Q114.6 101.6 107.4 101.6Q98.1 101.6 91.2 98.2Q84.3 94.8 80.45 88.7Q76.6 82.6 76.6 74.6Q76.6 66.5 80.3 60.35Q84 54.2 90.35 50.8Q96.7 47.4 104.5 47.4Q112.2 47.4 118.2 50.75Q124.2 54.1 127.6 60.05Q131 66 131 73.9V74.5H114.6V72.7Q114.6 68.8 113.4 66Q112.2 63.2 109.95 61.65Q107.7 60.1 104.4 60.1Q101.2 60.1 98.75 61.75Q96.3 63.4 94.9 66.5Q93.5 69.6 93.5 74.2Q93.5 79.1 95.4 82.35Q97.3 85.6 100.7 87.2Q104.1 88.8 108.5 88.8Q116.6 88.8 122.7 83.2ZM131 79.4H86.7V69.6H129.3L131 74ZM158.2 100H141.3V28H158.2Z';
 const I = 'M53.55 47L62.55 47L65.45 100L50.65 100Z';
@@ -62,14 +65,14 @@ function page(lang) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Fiel</title>
 <meta name="description" content="${esc(t.desc)}">
 <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website"><meta property="og:title" content="Fiel"><meta property="og:description" content="${esc(t.desc)}"><meta property="og:image" content="${SITE}img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="${url}"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${SITE}"><link rel="alternate" hreflang="es" href="${SITE}es/"><link rel="alternate" hreflang="x-default" href="${SITE}">
 <link rel="icon" href="${up}img/icon-64.png"><link rel="apple-touch-icon" href="${up}img/apple-touch-icon.png"><link rel="preload" href="${up}fonts/WixMadeforDisplay.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${up}style.css"><script type="module" src="${up}page.js"></script>
+<link rel="stylesheet" href="${up}style.css"><script type="module" src="${up}page.js"></script><script src="${up}autoplay.js" data-acento="#35c97f" data-icono="#ffffff" data-fondo="#0d1117" defer></script>
 </head>
 <body data-cur="${cur}">
 <a class="skip" href="#content">${t.skip}</a>
@@ -85,6 +88,8 @@ function page(lang) {
 
 <section class="day ink" data-route="day"><div class="top"><h2>${t.dH}</h2><p class="big">${t.dP}</p></div>
 <div class="sum"><div class="hold"><p class="big">${t.dL}</p><output id="total">${m(sum)}</output></div><ol>${rows}</ol></div></section>
+
+<section class="film ink" data-route="film"><h2>${t.mH}</h2><video data-sonido controls muted playsinline preload="none" width="1280" height="720" poster="${up}img/film.webp" src="${up}film-en.mp4" aria-label="${t.mA}">${Object.entries(TRACKS).map(([k, n]) => `<track kind="subtitles" srclang="${k}" label="${n}" src="${up}film-en.${k}.vtt">`).join('')}</video></section>
 
 <section class="parts light" data-route="parts"><div class="top"><h2>${t.pH}</h2><p class="big">${t.pP}</p></div>
 <div class="dial" role="tablist" aria-label="${t.nav.parts}"><i class="hand" aria-hidden="true"></i>${t.parts.map(([n], i) => `<button type="button" role="tab" id="part-${i}" aria-controls="part" aria-selected="${!i}" tabindex="${i ? -1 : 0}" style="--a:${ANGLES[i]}deg">${n}</button>`).join('')}</div>
@@ -123,5 +128,5 @@ writeFileSync(at('docs/404.html'), `<!doctype html>
 <body><section class="last ink" style="min-height:100svh;display:grid;place-content:center start;gap:24px"><h1 style="font-size:clamp(48px,9vw,140px)">${T.en.lost}</h1><p class="big">${T.es.lost}</p><a class="get" href="/fiel/" style="justify-self:start">${T.en.back}</a></section></body>
 </html>
 `);
-for (const f of ['style.css', 'page.js', 'count.js', 'glass.js', 'sound.js']) copyFileSync(at('site/' + f), at('docs/' + f));
+for (const f of ['style.css', 'page.js', 'count.js', 'glass.js', 'sound.js', 'autoplay.js']) copyFileSync(at('site/' + f), at('docs/' + f));
 console.log('docs/ written');

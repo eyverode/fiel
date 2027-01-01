@@ -76,7 +76,7 @@ fiel はスペイン語で天秤の針のこと。両側が同じ重さなら、
 
 https://github.com/user-attachments/assets/5fa87c13-3e62-4341-bfe9-12de0367bdb5
 
-<sub>24秒、音楽のみでナレーションはありません。最初は消音なので、音を出してご覧ください。</sub>
+<sub>24秒、英語音声。最初は消音なので、音を出してご覧ください。9言語の字幕付きは[ウェブサイト](https://eyver.top/fiel/)で見られます。</sub>
 
 ## スクリーンショット
 
@@ -143,7 +143,7 @@ cargo build --release
 
 - フォント：[Wix Madefor](https://github.com/wix-incubator/wixmadefor)（SIL Open Font License）。
 - ウィンドウ：[egui](https://github.com/emilk/egui)。
-- 映像の音楽：[Kevin MacLeod](https://incompetech.com/music/royalty-free/) の「Cipher」、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。短く編集し、効果音を重ねました。
+- 映像の音楽：[Kevin MacLeod](https://incompetech.com/music/royalty-free/) の「Cipher」、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。短く編集し、声と効果音を重ねました。ナレーションは ElevenLabs で作成しました。
 
 ## Star History
 

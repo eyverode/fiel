@@ -34,7 +34,7 @@ node --test site/count.test.mjs
 node site/build.mjs
 ```
 
-After adding or updating a dependency, run `python licenses.py`. It rewrites `THIRD-PARTY-LICENSES.txt`, which travels with the program.
+After adding or updating a dependency, run `python licenses.py`. It rewrites `NOTICE.txt`, which travels with the program.
 
 ## Writing the change
 

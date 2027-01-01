@@ -1,0 +1,138 @@
+{
+ "titulo": "Fiel, English voice-over",
+ "voz": {
+  "modo": "off",
+  "confirmado": "English voice only (2026-12-31)",
+  "idioma": "en",
+  "modelo": "eleven_v4",
+  "formato": "mp3_44100_128",
+  "ajustes": {
+   "stability": 0.45,
+   "similarity": 0.75
+  }
+ },
+ "pronuncia": {
+  "Wi-Fi": "wifi"
+ },
+ "reparto": {
+  "V": {
+   "voice_id": "G17SuINrv2H9FC6nvetn",
+   "origen": "biblioteca",
+   "caracter": "warm, near, relieved"
+  }
+ },
+ "escenas": [
+  {
+   "id": "e1",
+   "t": [
+    0.4,
+    4.7
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "Closing time, and the drawer comes up five thousand short.",
+     "direccion": "low, tired, close"
+    }
+   ]
+  },
+  {
+   "id": "e2",
+   "t": [
+    5.0,
+    7.2
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "So you count it all again.",
+     "direccion": "restrained, slightly tense"
+    }
+   ]
+  },
+  {
+   "id": "e3",
+   "t": [
+    7.4,
+    9.9
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "A five was hiding under a ten.",
+     "direccion": "quiet discovery"
+    }
+   ]
+  },
+  {
+   "id": "e4",
+   "t": [
+    10.15,
+    12.3
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "When it adds up, it shows.",
+     "direccion": "relieved, clear"
+    }
+   ]
+  },
+  {
+   "id": "e5",
+   "t": [
+    12.6,
+    14.8
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "Every sale lowers the stock.",
+     "direccion": "assured"
+    }
+   ]
+  },
+  {
+   "id": "e6",
+   "t": [
+    15.0,
+    17.25
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "You see who still owes you.",
+     "direccion": "knowing"
+    }
+   ]
+  },
+  {
+   "id": "e7",
+   "t": [
+    17.5,
+    19.6
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "It works with the Wi-Fi off.",
+     "direccion": "easy confidence"
+    }
+   ]
+  },
+  {
+   "id": "e8",
+   "t": [
+    20.1,
+    22.8
+   ],
+   "lineas": [
+    {
+     "quien": "V",
+     "texto": "Fiel. Close the day in peace.",
+     "direccion": "warm, quiet"
+    }
+   ]
+  }
+ ]
+}

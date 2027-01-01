@@ -76,7 +76,7 @@ El fiel es la aguja de la balanza: cuando los dos lados pesan lo mismo, se queda
 
 https://github.com/user-attachments/assets/5fa87c13-3e62-4341-bfe9-12de0367bdb5
 
-<sub>24 segundos, con música y sin voz. Empieza sin sonido: actívalo.</sub>
+<sub>24 segundos, en inglés. Empieza sin sonido: actívalo. Con subtítulos en nueve idiomas, en [la web](https://eyver.top/fiel/).</sub>
 
 ## Capturas
 
@@ -143,7 +143,7 @@ Se agradecen fallos, ideas, arreglos y traducciones: empieza por [CONTRIBUTING.m
 
 - Letra: [Wix Madefor](https://github.com/wix-incubator/wixmadefor), con licencia SIL Open Font License.
 - Ventana: [egui](https://github.com/emilk/egui).
-- Música de la película: «Cipher», de [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), recortada y mezclada con efectos.
+- Música de la película: «Cipher», de [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), recortada y mezclada con voz y efectos. Narración hecha con ElevenLabs.
 
 ## Star History
 

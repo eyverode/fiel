@@ -76,7 +76,7 @@
 
 https://github.com/user-attachments/assets/5fa87c13-3e62-4341-bfe9-12de0367bdb5
 
-<sub>时长 24 秒，有音乐，无旁白。默认静音播放，请打开声音。</sub>
+<sub>时长 24 秒，英语配音。默认静音播放，请打开声音。[网站上](https://eyver.top/fiel/)有九种语言的字幕。</sub>
 
 ## 截图
 
@@ -143,7 +143,7 @@ cargo build --release
 
 - 字体：[Wix Madefor](https://github.com/wix-incubator/wixmadefor)，采用 SIL Open Font License。
 - 窗口：[egui](https://github.com/emilk/egui)。
-- 影片音乐：[Kevin MacLeod](https://incompetech.com/music/royalty-free/) 的 “Cipher”，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，经过剪短并与音效混合。
+- 影片音乐：[Kevin MacLeod](https://incompetech.com/music/royalty-free/) 的 “Cipher”，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，经过剪短并与旁白和音效混合。旁白由 ElevenLabs 制作。
 
 ## Star History
 

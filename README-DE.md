@@ -76,7 +76,7 @@ Auf Spanisch ist der Fiel das Zünglein an der Waage: Wiegen beide Seiten gleich
 
 https://github.com/user-attachments/assets/5fa87c13-3e62-4341-bfe9-12de0367bdb5
 
-<sub>24 Sekunden, mit Musik und ohne Sprecher. Startet stumm: Ton einschalten.</sub>
+<sub>24 Sekunden, auf Englisch. Startet stumm: Ton einschalten. Mit Untertiteln in neun Sprachen auf [der Website](https://eyver.top/fiel/).</sub>
 
 ## Screenshots
 
@@ -143,7 +143,7 @@ Fehlerberichte, Ideen, Korrekturen und Übersetzungen sind willkommen: Fang mit 
 
 - Schrift: [Wix Madefor](https://github.com/wix-incubator/wixmadefor), unter der SIL Open Font License.
 - Fenster: [egui](https://github.com/emilk/egui).
-- Filmmusik: „Cipher“ von [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), gekürzt und mit Soundeffekten gemischt.
+- Filmmusik: „Cipher“ von [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), gekürzt und mit Stimme und Effekten gemischt. Sprecherstimme mit ElevenLabs erzeugt.
 
 ## Star History
 

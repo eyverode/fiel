@@ -76,7 +76,7 @@ In Spanish, the fiel is the needle of a scale: when both sides weigh the same, i
 
 https://github.com/user-attachments/assets/5fa87c13-3e62-4341-bfe9-12de0367bdb5
 
-<sub>24 seconds, with music and no voice. It starts muted: turn the sound on.</sub>
+<sub>24 seconds. It starts muted: turn the sound on. With subtitles in nine languages, on [the website](https://eyver.top/fiel/).</sub>
 
 ## Screenshots
 
@@ -143,7 +143,7 @@ Bugs, ideas, fixes and translations are welcome: start with [CONTRIBUTING.md](CO
 
 - Font: [Wix Madefor](https://github.com/wix-incubator/wixmadefor), under the SIL Open Font License.
 - Window: [egui](https://github.com/emilk/egui).
-- Film music: “Cipher” by [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shortened and mixed with sound effects.
+- Film music: “Cipher” by [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shortened and mixed with voice and sound effects. Narration made with ElevenLabs.
 
 ## Star History
 

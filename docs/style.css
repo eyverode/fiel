@@ -127,3 +127,4 @@ footer { margin-top: clamp(72px, 9vw, 144px); padding-top: 24px; border-top: 1.5
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 @media (prefers-reduced-transparency: reduce) { .glass { backdrop-filter: none !important; } .glass::before { background: #fff; } .dim .glass::before { background: #1a2029; } }
 @media (forced-colors: active) { .pile i, .lip { border: 1px solid; } }
+.film { padding: clamp(80px, 9vw, 144px) var(--p); } .film h2 { margin-bottom: clamp(28px, 4vw, 60px); } .film video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border-radius: clamp(14px, 1.8vw, 30px); background: #101114; }

@@ -76,7 +76,7 @@ fiel은 스페인어로 저울의 바늘입니다. 양쪽 무게가 같으면 �
 
 https://github.com/user-attachments/assets/5fa87c13-3e62-4341-bfe9-12de0367bdb5
 
-<sub>24초, 음악만 있고 내레이션은 없습니다. 처음에는 음소거 상태이니 소리를 켜세요.</sub>
+<sub>24초, 영어 음성. 처음에는 음소거 상태이니 소리를 켜세요. 9개 언어 자막은 [웹사이트](https://eyver.top/fiel/)에서 볼 수 있습니다.</sub>
 
 ## 스크린샷
 
@@ -143,7 +143,7 @@ cargo build --release
 
 - 글꼴: [Wix Madefor](https://github.com/wix-incubator/wixmadefor), SIL Open Font License.
 - 창: [egui](https://github.com/emilk/egui).
-- 영상 음악: [Kevin MacLeod](https://incompetech.com/music/royalty-free/)의 “Cipher”, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 길이를 줄이고 효과음과 섞었습니다.
+- 영상 음악: [Kevin MacLeod](https://incompetech.com/music/royalty-free/)의 “Cipher”, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 길이를 줄이고 음성 및 효과음과 섞었습니다. 내레이션은 ElevenLabs로 만들었습니다.
 
 ## Star History
 
